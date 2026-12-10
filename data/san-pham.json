@@ -1,0 +1,30 @@
+{
+  "shop": {
+    "title": "\"Ngôi Lời đã trở nên người phàm và cư ngụ giữa chúng ta.\" (Ga 1,14)",
+    "lead": "✝ Mô hình Công giáo in 3D, thiết kế theo yêu cầu tại Việt Nam             \n✝ Tượng Thánh · Hang đá · Quà Bí tích và nhiều hơn nữa",
+    "shopee": "",
+    "facebook": "https://www.facebook.com/profile.php?id=61597401601941",
+    "zalo": "+84 966 078 918",
+    "phone": "+84 966 078 918",
+    "email": "lumen3d.vn@gmail.com",
+    "sample": false
+  },
+  "cats": [
+    "Đèn Ngủ"
+  ],
+  "items": [
+    {
+      "id": "spmxhuzj3s",
+      "name": "Ánh Sáng Giáng Sinh",
+      "cat": "Đèn Ngủ",
+      "price": "",
+      "size": "64,57 x 192,04 x 127,00 mm",
+      "material": "Nhựa PLA cao cấp",
+      "desc": "Giữa đêm đông Bethlehem, nơi hang đá đơn sơ, Chúa Giêsu đã giáng sinh. Đấng Cứu Thế không chọn nơi cung điện nguy nga, mà Người chọn máng cỏ nghèo hèn để đến gần với nhân loại. \nCòn gì hơn khi được chiêm ngưỡng khung cảnh thiêng liêng ấy vào mỗi tối cuối ngày, khi ta tìm về với Người qua lời cầu nguyện. Amen!",
+      "img": "anh/spmxhuzj3s-mxhvxdba.jpg",
+      "link": "",
+      "hide": false,
+      "hot": true
+    }
+  ]
+}

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMEN 3D</title>
+<meta name="description" content="LUMEN 3D – Tượng thánh, hang đá và quà Bí tích Công giáo in 3D, thiết kế tại Việt Nam.">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="LUMEN 3D"><meta property="og:image" content="anh-bia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: dịu dàng, trang nghiêm, nhiều khoảng thở
+   IDEA: một gian trưng bày trong nhà nguyện, mỗi sản phẩm đứng trong một hốc vòm
+   PICTURE: hốc vòm lớn với tia sáng vàng của logo, tượng in 3D trên bệ có vân lớp in
+   COLOUR and TYPE: ngà #f9f5ec, vàng #c9a12e, nâu #5b4535; Cormorant Garamond + Be Vietnam Pro
+   LAYOUT: hero một khối cân, lưới sản phẩm vòm, câu chuyện, đặt hàng, chân trang */
+:root{color-scheme:light;--bg:#f9f5ec;--card:#fffdf8;--ink:#3b2e24;--mute:#7a6a5c;--gold:#c9a12e;--gold2:#e7cf86;--brown:#5b4535;--line:#e6dccb;--deep:#2f241c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;color:var(--deep)}
+h1{font-size:clamp(38px,6vw,60px);font-style:italic;font-weight:500;color:var(--brown)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+button,.btn{font:inherit;font-weight:500;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--brown);background:transparent;color:var(--brown);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri,button.pri{background:var(--brown);color:#fff8ea;border-color:var(--brown)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:rgba(249,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px;color:var(--deep)}
+.brand img{width:46px;height:40px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:999px;color:var(--brown)}
+nav a:hover{background:#efe5d2}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin:18px 0 28px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.niche{aspect-ratio:1/1;max-height:520px;width:100%}
+.niche svg{width:100%;height:100%;display:block}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0 28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border-color:var(--line);background:var(--card);color:var(--ink);padding:8px 16px}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff8ea;border-color:var(--deep)}
+.search{margin-left:auto;flex:1 1 220px;max-width:320px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:clamp(16px,2.4vw,28px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:999px 999px 18px 18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,box-shadow .25s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(59,46,36,.45)}
+.ph{aspect-ratio:4/5;background:radial-gradient(circle at 50% 30%,#fff6dc,#efe3c8 70%);display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph svg{width:62%;height:auto}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat{font-size:13px;color:var(--gold);font-weight:600}
+.price{margin-top:auto;padding-top:8px;font-weight:600;color:var(--brown);white-space:nowrap}
+.tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:13px;padding:2px 12px;border-radius:999px;white-space:nowrap}
+.hidden-tag{background:#8a7d70}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.empty{padding:48px 16px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px}
+.story{background:var(--deep);color:#f3e9d6}
+.story h2,.story h3{color:#fff3d6}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin-top:36px}
+.pts div{border-top:1px solid #6b5848;padding-top:18px}
+.pts p{color:#d9cbb4;margin:8px 0 0}
+.order{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.chan{display:grid;gap:12px}
+.chan a,.chan div{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;text-decoration:none;flex-wrap:wrap}
+.chan b{font-weight:600}.chan span{color:var(--mute);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(920px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(47,36,28,.55)}
+.dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dv .ph{aspect-ratio:auto;min-height:320px}
+.dv .in{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:12px}
+.dv .in p{margin:0;white-space:pre-line}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:15px}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border:0;background:rgba(255,253,248,.9);font-size:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+form.ed{padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+form.ed label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.imgprev{display:flex;gap:14px;align-items:center}
+.imgprev .ph{width:96px;aspect-ratio:4/5;border-radius:12px;flex:none}
+.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px}.chk input{width:22px;min-height:22px}
+.ebar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;background:var(--deep);color:#fff3d6;border-radius:999px;padding:8px 8px 8px 20px;display:flex;gap:8px;align-items:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+.ebar button{border-color:#c9b79a;color:#fff3d6;min-height:40px;padding:6px 14px}
+.ebar button.pri{background:var(--gold);border-color:var(--gold);color:#2f241c}
+.ebar[hidden],[hidden]{display:none!important}
+.cardctl{position:absolute;bottom:10px;right:10px;display:flex;gap:6px}
+.cardctl button{min-height:36px;min-width:36px;padding:4px 10px;background:var(--card);font-size:14px}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--brown);color:#fff;padding:10px 18px;border-radius:999px;z-index:40;font-size:14px}
+.stars{color:var(--gold);letter-spacing:1px;white-space:nowrap}
+.rate{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rv{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px}
+.rv h3{font-size:22px;margin-right:auto}
+.rvsum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rvsum b{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--deep);line-height:1}
+.rvi{background:var(--bg);border-radius:14px;padding:10px 14px;font-size:15px}
+.rvi p{margin:4px 0 0}
+.rvi .who{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.rvf{display:grid;gap:10px;background:var(--bg);border-radius:14px;padding:14px}
+.rvf label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.starpick{display:flex;gap:2px}
+.starpick button{min-height:44px;min-width:44px;padding:0;border:0;font-size:26px;color:#d8c9a3}
+.starpick button[aria-pressed=true]{color:var(--gold)}
+.uses{display:flex;gap:6px;flex-wrap:wrap}.uses span{font-size:13px;background:#f3ead6;color:var(--brown);padding:2px 10px;border-radius:999px}
+.tag.new{background:var(--brown)}
+.saints{background:#f3ead8}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,28px);margin-top:28px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s}
+.scard:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(59,46,36,.45)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:radial-gradient(circle at 50% 35%,#fff6dc,#efe3c8 75%);aspect-ratio:16/10}
+.duo>div{position:relative;overflow:hidden;display:grid;place-items:center}
+.duo>div+div{border-left:1px solid #e6d7b8}
+.duo svg,.duo img{width:100%;height:100%;object-fit:cover;display:block}
+.duo small{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:13px;background:rgba(255,253,248,.92);padding:1px 10px;border-radius:999px;color:var(--brown);white-space:nowrap}
+.scard .bd{padding:16px 18px 18px;display:grid;gap:4px}
+.scard .bd p{margin:4px 0 0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.feast{font-size:13px;color:var(--gold);font-weight:600}
+.sv{padding:clamp(20px,3vw,36px);display:grid;gap:14px;position:relative}
+.sv .story-t{white-space:pre-line;margin:0;max-width:62ch}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pair figure{margin:0;background:var(--bg);border-radius:18px;overflow:hidden;display:grid;align-content:start}
+.pair .ph svg{width:80%}
+.pair figcaption{padding:12px 14px;display:grid;gap:8px}
+@media(max-width:760px){.hero,.order,.dv{grid-template-columns:minmax(0,1fr)}.niche{max-height:360px}.dv .ph{min-height:260px;max-height:50vh}.two{grid-template-columns:minmax(0,1fr)}.search{max-width:none;margin-left:0}}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.duo small{font-size:12px}}
+@media(max-width:760px){.hero,.order,.dv{grid-template-columns:minmax(0,1fr)}.niche{max-height:360px}.dv .ph{min-height:260px;max-height:50vh}.two{grid-template-columns:minmax(0,1fr)}.search{max-width:none;margin-left:0}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card h3{font-size:18px}.card .bd{padding:12px}nav a{padding:8px 8px;font-size:15px}.brand img{width:38px;height:33px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.rays{animation:none!important}}
+@keyframes glow{50%{opacity:.55}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img alt="" src="logo.png">LUMEN 3D</a>
+  <nav><a href="#san-pham">Sản phẩm</a><a href="#cau-chuyen">Câu chuyện</a><a href="#dat-hang">Đặt hàng</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1 id="hTitle">Đức tin được chạm đến bằng hình hài</h1>
+    <p class="lead" id="hLead">Tượng thánh, hang đá và quà Bí tích được thiết kế tại Việt Nam, in 3D tỉ mỉ từng lớp và hoàn thiện bằng tay.</p>
+    <div class="acts"><a class="btn pri" href="#san-pham">Xem sản phẩm</a><a class="btn" href="#dat-hang">Cách đặt hàng</a></div>
+  </div>
+  <div class="niche" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="halo" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="#fff4cf"/><stop offset=".6" stop-color="#f3e3b5"/><stop offset="1" stop-color="#e9d8b0"/></radialGradient>
+        <linearGradient id="stone" x1="0" x2="1"><stop offset="0" stop-color="#efe6d4"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#e3d6bd"/></linearGradient>
+        <linearGradient id="fig" x1="0" x2="1"><stop offset="0" stop-color="#e9dcc2"/><stop offset=".45" stop-color="#fffdf6"/><stop offset="1" stop-color="#d9c8a8"/></linearGradient>
+        <pattern id="layers" width="6" height="3.2" patternUnits="userSpaceOnUse"><rect width="6" height="1" fill="#000" opacity=".045"/></pattern>
+        <clipPath id="arch"><path d="M80 380V170a120 120 0 0 1 240 0v210z"/></clipPath>
+      </defs>
+      <path d="M60 392V166a140 140 0 0 1 280 0v226z" fill="url(#stone)"/>
+      <path d="M80 380V170a120 120 0 0 1 240 0v210z" fill="url(#halo)"/>
+      <g clip-path="url(#arch)">
+        <g class="rays" style="animation:glow 6s ease-in-out infinite" fill="#d4af37" opacity=".8">
+          <g id="ray"><path d="M197 150l3-120 3 120z"/></g>
+          <use href="#ray" transform="rotate(-20 200 160)"/><use href="#ray" transform="rotate(20 200 160)"/>
+          <use href="#ray" transform="rotate(-40 200 160)"/><use href="#ray" transform="rotate(40 200 160)"/>
+          <use href="#ray" transform="rotate(-60 200 160)"/><use href="#ray" transform="rotate(60 200 160)"/>
+          <use href="#ray" transform="rotate(-10 200 160) scale(1 .9)" opacity=".6"/><use href="#ray" transform="rotate(10 200 160) scale(1 .9)" opacity=".6"/>
+          <use href="#ray" transform="rotate(-30 200 160)" opacity=".6"/><use href="#ray" transform="rotate(30 200 160)" opacity=".6"/>
+        </g>
+        <circle cx="200" cy="160" r="44" fill="none" stroke="#d4af37" stroke-width="5"/>
+        <ellipse cx="200" cy="352" rx="90" ry="14" fill="#5b4535" opacity=".18"/>
+        <path d="M152 352l8-36h80l8 36z" fill="#e6d7b8"/><path d="M152 352l8-36h80l8 36z" fill="url(#layers)"/>
+        <path d="M160 318c6-40 10-90 22-120 4-10 8-14 18-14s14 4 18 14c12 30 16 80 22 120z" fill="url(#fig)"/>
+        <path d="M160 318c6-40 10-90 22-120 4-10 8-14 18-14s14 4 18 14c12 30 16 80 22 120z" fill="url(#layers)"/>
+        <path d="M176 210c8 6 16 8 24 8s16-2 24-8c-2 20-10 34-24 40-14-6-22-20-24-40z" fill="#f6ecd7" opacity=".9"/>
+        <path d="M193 228l7-6 7 6-7 8z" fill="#e8d9bb"/>
+        <circle cx="200" cy="168" r="18" fill="url(#fig)"/>
+        <path d="M178 172c0-20 10-30 22-30s22 10 22 30c-4-12-12-18-22-18s-18 6-22 18z" fill="#eadfc8"/>
+      </g>
+      <path d="M80 380V170a120 120 0 0 1 240 0v210" fill="none" stroke="#c9a12e" stroke-width="2"/>
+      <rect x="50" y="380" width="300" height="14" rx="3" fill="#5b4535"/>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="san-pham" style="padding-top:0"><div class="wrap">
+  <h2>Sản phẩm</h2>
+  <div class="tools"><div class="chips" id="chips"></div><input class="search" id="q" type="search" placeholder="Tìm sản phẩm…" aria-label="Tìm sản phẩm"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="sampleNote" hidden>Đây là sản phẩm mẫu để minh hoạ. Chủ shop bấm “Chỉnh sửa” để thay bằng ảnh, tên và giá thật.</p>
+</div></section>
+
+<section class="band saints" id="cau-chuyen"><div class="wrap">
+  <h2>Câu chuyện các Thánh</h2>
+  <p class="lead" style="color:var(--mute);margin:14px 0 0;max-width:40em">Đọc đời sống của các Thánh và ngắm mỗi vị qua hai phong cách mô hình in 3D: tả thực trang nghiêm và Chibi đáng yêu.</p>
+  <div class="sgrid" id="sgrid"></div>
+  <p class="note" id="saintNote" hidden>Hình vẽ minh hoạ dáng mô hình. Ảnh sản phẩm thật sẽ được cập nhật sau.</p>
+</div></section>
+
+<section class="band story" id="ve-lumen"><div class="wrap">
+  <h2 id="sTitle">Không chỉ là một bức tượng</h2>
+  <div class="pts">
+    <div><h3>Thiết kế tại Việt Nam</h3><p>Mỗi mẫu được dựng hình riêng, giữ nét hiền hoà quen thuộc với người Công giáo Việt.</p></div>
+    <div><h3>In 3D tỉ mỉ từng lớp</h3><p>Công nghệ in 3D cho phép làm chi tiết nhỏ, nhẹ và bền, đặt theo kích thước bạn cần.</p></div>
+    <div><h3>Món quà có câu chuyện</h3><p>Quà Rửa tội, Thêm sức, Hôn phối hay Giáng Sinh, kèm thiệp và hộp quà trang nhã.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="dat-hang"><div class="wrap order">
+  <div><h2>Đặt hàng</h2><p class="lead" id="oLead" style="color:var(--mute);margin-top:14px">Chọn kênh bạn quen dùng. Nhắn tên sản phẩm, kích thước và ngày cần nhận, LUMEN 3D sẽ báo giá và thời gian hoàn thiện.</p></div>
+  <div class="chan" id="chan"></div>
+</div></section>
+</main>
+<footer><span id="ft">© LUMEN 3D · Mô hình Công giáo in 3D, thiết kế tại Việt Nam</span> · <a href="#quan-ly" id="admin" style="color:inherit">Quản lý</a></footer>
+
+<dialog id="dlg"></dialog>
+
+<div class="ebar" id="ebar" hidden>
+  <span id="estat">Chế độ chỉnh sửa</span>
+  <button class="pri" id="bAdd">+ Sản phẩm</button>
+  <button id="bAddS">+ Câu chuyện</button>
+  <button id="bInfo">Thông tin shop</button>
+  <button id="bSave" class="pri" hidden>Lưu lên web</button>
+  <button id="bUndo" hidden>Bỏ thay đổi</button>
+  <button id="bExit">Xong</button>
+</div>
+<button id="bEdit" class="pri" hidden style="position:fixed;right:16px;bottom:16px;z-index:30">✎ Chỉnh sửa</button>
+
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const okUrl=u=>/^https:\/\//.test(u||'');
+const DATA='data/san-pham.json';
+const local={};
+const imgSrc=v=>!v?'':local[v]||(/^data:image\//.test(v)||okUrl(v)||/^anh\/[\w.-]+$/.test(v)?v:'');
+let saved={shop:{},cats:[],items:[],saints:[],mau2026:true},D=structuredClone(saved),cat='Tất cả',q='',edit=false,dirty=false,gh=null,loaded=false;
+
+const ICON={
+ 'Tượng thánh':'<svg viewBox="0 0 100 120"><path d="M30 112c3-30 6-60 13-76 2-5 4-7 7-7s5 2 7 7c7 16 10 46 13 76z" fill="#fffaf0" stroke="#c9a12e" stroke-width="2"/><circle cx="50" cy="22" r="10" fill="#fffaf0" stroke="#c9a12e" stroke-width="2"/><circle cx="50" cy="22" r="17" fill="none" stroke="#d4af37" stroke-width="1.5"/></svg>',
+ 'Hang đá':'<svg viewBox="0 0 120 100"><path d="M8 92l52-70 52 70z" fill="#fffaf0" stroke="#c9a12e" stroke-width="2"/><path d="M40 92V66a20 20 0 0 1 40 0v26" fill="#f2e6cc" stroke="#c9a12e" stroke-width="2"/><path d="M60 4l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#d4af37"/></svg>',
+ 'Quà Bí tích':'<svg viewBox="0 0 100 100"><path d="M50 12c-10 0-16 8-16 16 0 10 7 15 16 15s16-5 16-15c0-8-6-16-16-16z" fill="#fffaf0" stroke="#c9a12e" stroke-width="2"/><path d="M34 40C20 30 8 36 6 50c10-2 20 0 30 6M66 40c14-10 26-4 28 10-10-2-20 0-30 6" fill="#fffaf0" stroke="#c9a12e" stroke-width="2"/><path d="M30 92c2-22 8-40 20-46 12 6 18 24 20 46z" fill="#fffaf0" stroke="#c9a12e" stroke-width="2"/></svg>',
+ 'Hộp quà':'<svg viewBox="0 0 100 100"><rect x="14" y="40" width="72" height="52" fill="#fffaf0" stroke="#c9a12e" stroke-width="2"/><rect x="8" y="28" width="84" height="14" fill="#f2e6cc" stroke="#c9a12e" stroke-width="2"/><path d="M50 28v64" stroke="#d4af37" stroke-width="6"/><path d="M50 28c-8-16-26-16-22-4 3 6 22 4 22 4zm0 0c8-16 26-16 22-4-3 6-22 4-22 4z" fill="none" stroke="#d4af37" stroke-width="3"/></svg>'};
+const ph=p=>{const s=imgSrc(p.img);return s?`<img alt="${esc(p.name)}" src="${esc(s)}" loading="lazy">`:(ICON[p.cat]||ICON['Tượng thánh'])};
+const priceTxt=p=>p.price?esc(p.price):'Liên hệ báo giá';
+const stars=n=>{const r=Math.max(0,Math.min(5,Math.round(n)));return '★'.repeat(r)+'☆'.repeat(5-r)};
+const avg=p=>p.reviews.length?p.reviews.reduce((a,r)=>a+(+r.s||0),0)/p.reviews.length:0;
+const fmt1=n=>n.toFixed(1).replace('.',',');
+const ATT={
+ lily:'<g transform="scale(.8)"><path d="M0 14V-40" stroke="#7a8f5a" stroke-width="2.5"/><path d="M0-40c-7-3-10-11-8-16 5 2 8 9 8 16zm0 0c7-3 10-11 8-16-5 2-8 9-8 16zm0 0c-3-7-2-15 0-19 2 4 3 12 0 19z" fill="#fffef6" stroke="#c9a12e"/></g>',
+ rose:'<path d="M0 6v20" stroke="#7a8f5a" stroke-width="2"/><circle r="6" fill="#e8a3b0"/><circle cx="-7" cy="5" r="5" fill="#f0bcc6"/><circle cx="7" cy="5" r="5" fill="#e39aa9"/>',
+ bird:'<path d="M-12 0c6-8 14-8 18-4l8-4-4 8c-2 8-12 10-22 0z" fill="#fffef6" stroke="#c9a12e" stroke-width="1.2"/>',
+ book:'<rect x="-11" y="0" width="22" height="14" rx="2" fill="#8a3b2e"/><circle cy="-6" r="6" fill="#f6e6c8"/>',
+ palm:'<path d="M0 26C2 8 3-10 0-30" stroke="#6f8a4a" stroke-width="2.5" fill="none"/><path d="M0-26l-9 6M1-18l-10 6M2-10l-10 6M0-26l9 6M1-18l10 6M2-10l10 6" stroke="#6f8a4a" stroke-width="2"/>',
+ gold:'<circle cx="-6" r="5" fill="#d4af37"/><circle cx="5" cy="2" r="5" fill="#e7cf86"/><circle cy="-7" r="5" fill="#c9a12e"/>'};
+const RC=/^#[0-9a-f]{6}$/i;
+function fig(s,m){
+  const r=RC.test(s.robe||'')?s.robe:'#c9a97a',a=ATT[s.att]||'',sk='#f3e2c4';
+  if(m==='real')return `<svg viewBox="0 0 100 130" aria-hidden="true"><ellipse cx="50" cy="124" rx="30" ry="4" fill="#5b4535" opacity=".15"/><circle cx="50" cy="26" r="15" fill="none" stroke="#d4af37" stroke-width="1.6"/><path d="M28 122c4-30 7-60 15-78 2-6 4-8 7-8s5 2 7 8c8 18 11 48 15 78z" fill="${r}"/><path d="M38 122c3-26 6-50 9-64h6c3 14 6 38 9 64z" fill="#fffaf0" opacity=".22"/>${s.veil?'<path d="M40 31c0-11 4-15 10-15s10 4 10 15c2 8 3 14 4 20H36c1-6 2-12 4-20z" fill="#3b2e24"/>':''}<circle cx="50" cy="27" r="8" fill="${sk}"/>${s.mitre?'<path d="M43 22l7-13 7 13z" fill="#e7cf86" stroke="#c9a12e"/>':''}<rect x="26" y="122" width="48" height="6" rx="2" fill="#5b4535"/><g transform="translate(66 82)">${a}</g></svg>`;
+  return `<svg viewBox="0 0 100 130" aria-hidden="true"><ellipse cx="50" cy="124" rx="26" ry="4" fill="#5b4535" opacity=".15"/><path d="M28 122c2-20 8-40 22-42 14 2 20 22 22 42z" fill="${r}"/>${s.veil?'<path d="M27 56c0-21 10-31 23-31s23 10 23 31c0 10-2 22-4 30H31c-2-8-4-20-4-30z" fill="#3b2e24"/>':''}<circle cx="50" cy="53" r="${s.veil?18:21}" fill="${sk}"/>${s.veil?'':s.mitre?'<path d="M37 40l13-24 13 24z" fill="#e7cf86" stroke="#c9a12e"/>':'<path d="M29 52c0-15 9-23 21-23s21 8 21 23c-5-7-12-11-21-11s-16 4-21 11z" fill="#6b4a32"/>'}<ellipse cx="50" cy="${s.mitre?12:24}" rx="15" ry="3.5" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="43" cy="55" r="2.4" fill="#3b2e24"/><circle cx="57" cy="55" r="2.4" fill="#3b2e24"/><circle cx="39" cy="62" r="3" fill="#f0b8b8" opacity=".7"/><circle cx="61" cy="62" r="3" fill="#f0b8b8" opacity=".7"/><path d="M47 64q3 3 6 0" stroke="#3b2e24" stroke-width="1.4" fill="none"/><rect x="30" y="120" width="40" height="6" rx="2" fill="#5b4535"/><g transform="translate(70 100) scale(.8)">${a}</g></svg>`;
+}
+const pic=(s,m)=>{const v=imgSrc(m==='real'?s.imgReal:s.imgChibi);return v?`<img alt="${esc(s.name)} – ${m==='real'?'bản tả thực':'bản Chibi'}" src="${esc(v)}" loading="lazy">`:fig(s,m)};
+/* Mẫu có sẵn: lần đầu mở bản này, các câu chuyện và mẫu sản phẩm (đang ẩn) được thêm vào; bấm Lưu lên web để giữ lại */
+const DEF={"cats": ["Giáng Sinh", "Quà tặng nhỏ", "Trang trí", "Tượng thánh"], "items": [{"id": "gs1", "name": "Ngôi sao Bêlem khắc tên", "cat": "Giáng Sinh", "price": "", "size": "Rộng khoảng 12 cm", "material": "Nhựa PLA vàng và ngà", "desc": "Ngôi sao dẫn đường các nhà Đạo sĩ đến hang đá Bêlem. Chính giữa khắc tên gia đình và năm 2026, treo đỉnh cây thông, cửa sổ hay cửa ra vào để đón mừng Chúa Hài Đồng.", "uses": "Quà tặng, Trang trí cá nhân, Giáo xứ", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "gs2", "name": "Bảng Giáng Sinh 3D khắc tên", "cat": "Giáng Sinh", "price": "", "size": "Khoảng 12 × 9 cm, có chân dựng", "material": "Nhựa PLA hai màu", "desc": "Thay cho tấm thiệp giấy: bảng nhỏ dựng trên bàn với câu “Ngôi Lời đã trở nên người phàm” và tên người nhận nổi lên trên nền ngà. Giữ được lâu sau mùa Giáng Sinh, hợp làm quà cho thầy cô, ân nhân và bạn bè.", "uses": "Quà tặng, Trang trí cá nhân", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "gs3", "name": "Hang đá mini để bàn", "cat": "Giáng Sinh", "price": "", "size": "Cao khoảng 10 cm", "material": "Nhựa PLA ngà và nâu", "desc": "Hình bóng Thánh Gia trong hang đá, xếp nhiều lớp tạo chiều sâu, là phiên bản nhỏ của đèn Ánh Sáng Giáng Sinh. Đặt bàn làm việc, bàn học hay taplô ô tô để mùa Giáng Sinh luôn ở bên.", "uses": "Quà tặng, Trang trí cá nhân", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "gs4", "name": "Thiên thần Chibi mini", "cat": "Giáng Sinh", "price": "", "size": "Cao khoảng 6 cm", "material": "Nhựa PLA trắng ngà, tô tay mắt và má", "desc": "Thiên thần đầu to, dáng tròn đáng yêu, chắp tay hát mừng Chúa Hài Đồng. Cùng dòng với tượng Chibi các Thánh, hợp làm quà cho các em thiếu nhi và ca đoàn.", "uses": "Quà tặng, Trang trí cá nhân, Giáo xứ", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "gs5", "name": "Hộp kẹo hình hang đá", "cat": "Giáng Sinh", "price": "", "size": "Khoảng 8 × 6 × 7 cm", "material": "Nhựa PLA", "desc": "Hộp nhỏ hình hang đá có nắp, đựng kẹo hay bánh để giáo xứ phát quà cho thiếu nhi đêm Giáng Sinh. Nhận đặt số lượng lớn theo hội đoàn, có thể in tên giáo xứ trên nắp.", "uses": "Quà tặng, Giáo xứ", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "gs6", "name": "Đế đèn LED ngôi sao", "cat": "Giáng Sinh", "price": "", "size": "Đường kính khoảng 9 cm", "material": "Nhựa PLA, kèm nến LED dùng pin", "desc": "Đế đèn hình ngôi sao, ánh sáng hắt qua các khe tạo hình sao trên tường. Chỉ dùng với nến LED đi kèm, không dùng nến thật vì nhựa PLA chịu nóng kém.", "uses": "Trang trí cá nhân, Giáo xứ", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "p7", "name": "Móc khoá Thánh giá ánh sáng", "cat": "Quà tặng nhỏ", "price": "", "size": "5 × 3,5 cm", "material": "Nhựa PLA hai màu ngà và vàng", "desc": "Thánh giá nhỏ với vòng tia sáng như logo LUMEN 3D, mặt sau khắc tên Thánh hoặc tên giáo xứ. Nhẹ, bền, hợp làm quà giáo lý, quà lưu niệm ngày lễ bổn mạng hay quà tặng số lượng cho hội đoàn.", "uses": "Quà tặng, Trang trí cá nhân, Giáo xứ", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "p8", "name": "Thẻ đánh dấu sách Thánh bổn mạng", "cat": "Quà tặng nhỏ", "price": "", "size": "15 × 4 cm", "material": "Nhựa PLA, dày 1,6 mm", "desc": "Hình Thánh bổn mạng chạm thủng như ren, kèm tên Thánh và một câu Lời Chúa ngắn. Kẹp trong sách Kinh Thánh hay sách lễ, hợp làm quà Rửa tội, Thêm sức, quà cho giáo lý viên và ca viên.", "uses": "Quà tặng, Giáo xứ", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "p9", "name": "Đèn ảnh lithophane mini", "cat": "Trang trí", "price": "", "size": "Tấm 7 × 5 cm, kèm đế đèn", "material": "Nhựa PLA trắng, đèn LED dùng pin", "desc": "Tấm nhựa trắng mỏng trông như phù điêu. Khi bật đèn phía sau, hình Đức Mẹ, vị Thánh bổn mạng hay ảnh gia đình hiện rõ từng nét sáng tối. Có thể in theo ảnh khách gửi, rất hợp làm quà kỷ niệm.", "uses": "Quà tặng, Trang trí cá nhân", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "p10", "name": "Tượng Chibi mini 6 cm", "cat": "Tượng thánh", "price": "", "size": "6 cm", "material": "Nhựa PLA, tô tay mắt và má", "desc": "Đức Mẹ, Thánh Giuse, Thánh Phanxicô hay thiên thần hộ thủ theo phong cách Chibi đầu to, dáng tròn. Áo choàng liền khối xoè xuống đế nên đứng vững, hợp đặt bàn học, xe hơi hay tặng các em thiếu nhi.", "uses": "Quà tặng, Trang trí cá nhân", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}, {"id": "p11", "name": "Bộ 3 đồ treo cây Giáng Sinh", "cat": "Giáng Sinh", "price": "", "size": "Đường kính 7 cm mỗi chiếc", "material": "Nhựa PLA vàng và ngà", "desc": "Ngôi sao Bêlem, thiên thần và chuông, mỗi chiếc có lỗ treo sẵn và có thể in tên gia đình hoặc giáo xứ. Hợp trang trí cây thông ở nhà, ở nhà thờ, hoặc làm quà Giáng Sinh cho cả hội đoàn.", "uses": "Quà tặng, Trang trí cá nhân, Giáo xứ", "img": "", "link": "", "hide": true, "hot": false, "fresh": true, "reviews": []}], "saints": [{"id": "s1", "name": "Thánh Nicôla", "feast": "6/12", "patron": "Bổn mạng trẻ em và thuỷ thủ, nguồn gốc của ông già Noel", "signs": "Mũ và gậy giám mục, áo choàng đỏ, ba túi vàng", "story": "Thánh Nicôla sống vào thế kỷ thứ 4, làm giám mục thành Myra, nay thuộc Thổ Nhĩ Kỳ. Tương truyền có một người cha nghèo không có của hồi môn cho ba cô con gái. Ban đêm, Nicôla âm thầm ném ba túi vàng qua cửa sổ nhà họ rồi đi, không để ai biết.\n\nLòng thương người kín đáo ấy làm ngài được yêu mến khắp nơi. Dần dần, tục tặng quà cho trẻ em vào dịp lễ Thánh Nicôla lan rộng, và từ tên gọi Sinterklaas của người Hà Lan đã hình thành nên ông già Noel ngày nay.", "imgReal": "", "imgChibi": "", "robe": "#a8322b", "att": "gold", "mitre": true, "veil": false, "hide": false}, {"id": "s2", "name": "Thánh Phanxicô Assisi", "feast": "4/10", "patron": "Bổn mạng người nghèo và môi trường sinh thái", "signs": "Áo dòng nâu thắt dây ba nút, chim bồ câu, dấu thánh ở bàn tay", "story": "Phanxicô sinh khoảng năm 1181 trong một gia đình buôn vải giàu có ở Assisi, nước Ý. Sau thời trai trẻ ham vui, anh nghe Chúa gọi “hãy sửa lại nhà Ta”, liền trả lại cả áo quần cho cha và sống nghèo khó để phục vụ người phong cùi. Ngài lập Dòng Anh Em Hèn Mọn, gọi muôn loài là anh chị em và viết “Bài ca Anh Mặt Trời”.\n\nĐêm Giáng Sinh năm 1223 tại Greccio, ngài dựng hang đá có bò lừa thật để dân làng chiêm ngắm Chúa Hài Đồng. Từ đó tập tục làm hang đá lan khắp thế giới. Ngài qua đời năm 1226.", "imgReal": "", "imgChibi": "", "robe": "#8b6a4f", "att": "bird", "mitre": false, "veil": false, "hide": false}, {"id": "s3", "name": "Thánh Giuse", "feast": "19/3 và 1/5", "patron": "Bổn mạng Hội Thánh, các gia đình và người lao động", "signs": "Cành huệ trắng, Chúa Hài Đồng trên tay, dụng cụ thợ mộc", "story": "Thánh Giuse là người thợ mộc thành Nadarét, thuộc dòng dõi vua Đavít. Khi biết Đức Maria mang thai, ngài định âm thầm rút lui, nhưng sứ thần báo mộng và ngài vâng lời đón Đức Maria về nhà. Ngài đưa Thánh Gia trốn sang Ai Cập khi vua Hêrôđê tìm giết Hài Nhi, rồi trở về Nadarét, lao động nuôi gia đình và dạy Chúa Giêsu nghề thợ.\n\nKinh Thánh không ghi lại một lời nào của Thánh Giuse. Ngài sống đức tin bằng việc làm lặng lẽ. Năm 1870, Đức Giáo hoàng Piô IX tôn ngài làm Bổn mạng Hội Thánh hoàn vũ.", "imgReal": "", "imgChibi": "", "robe": "#c9a97a", "att": "lily", "mitre": false, "veil": false, "hide": false}, {"id": "s4", "name": "Thánh Têrêsa Hài Đồng Giêsu", "feast": "1/10", "patron": "Bổn mạng các xứ truyền giáo", "signs": "Áo dòng Cát Minh nâu, khăn đen, ôm Thánh giá và bó hoa hồng", "story": "Têrêsa Martin sinh năm 1873 tại Alençon, nước Pháp, và vào Dòng Cát Minh Lisieux khi mới 15 tuổi. Chị không làm điều gì lớn lao trước mắt người đời, chỉ chọn “con đường thơ ấu thiêng liêng”: làm những việc nhỏ bé hằng ngày với tình yêu lớn, phó thác như em bé trong tay cha.\n\nChị qua đời vì bệnh lao năm 1897, khi mới 24 tuổi, và hứa sẽ “làm mưa hoa hồng” xuống trần gian. Tự truyện “Truyện một tâm hồn” đã nâng đỡ hàng triệu người. Chị được phong thánh năm 1925 và được tôn làm Tiến sĩ Hội Thánh năm 1997.", "imgReal": "", "imgChibi": "", "robe": "#8b6a4f", "att": "rose", "mitre": false, "veil": true, "hide": false}, {"id": "s5", "name": "Thánh Antôn Padua", "feast": "13/6", "patron": "Bổn mạng người nghèo và những ai tìm đồ thất lạc", "signs": "Áo dòng nâu, Chúa Hài Đồng ngồi trên cuốn sách, cành huệ", "story": "Antôn sinh năm 1195 tại Lisbon, Bồ Đào Nha. Cảm phục các tu sĩ Phanxicô tử đạo, ngài vào Dòng Phanxicô và sang Marốc truyền giáo, nhưng lâm bệnh phải trở về, rồi một cơn bão đưa thuyền dạt vào nước Ý. Tại đó, trong một buổi lễ, ngài được bảo giảng thay mà không chuẩn bị, và mọi người kinh ngạc trước sự hiểu biết Kinh Thánh của ngài.\n\nTừ đó ngài đi giảng khắp Ý và Pháp, đặc biệt bênh vực người nghèo. Ngài qua đời tại Padua năm 1231, khi khoảng 36 tuổi, và được phong thánh chưa đầy một năm sau. Nhiều người cầu xin ngài khi tìm đồ thất lạc, và “bánh Thánh Antôn” là việc chia bánh cho người nghèo để tạ ơn.", "imgReal": "", "imgChibi": "", "robe": "#8b6a4f", "att": "book", "mitre": false, "veil": false, "hide": false}, {"id": "s6", "name": "Thánh Anrê Dũng Lạc và các Thánh Tử đạo Việt Nam", "feast": "24/11", "patron": "117 vị Thánh Tử đạo của Giáo hội Việt Nam", "signs": "Áo dài khăn đóng hoặc áo linh mục, cành lá tử đạo, gông xiềng", "story": "Thánh Anrê Dũng Lạc tên thật là Đinh Viết Dũng, sinh khoảng năm 1795 ở Bắc Ninh trong một gia đình nghèo. Cậu được một thầy giảng dạy giáo lý, lãnh nhận Bí tích Rửa tội và sau này làm linh mục, hết lòng chăm sóc giáo dân trong thời bách hại. Ngài nhiều lần bị bắt và được giáo dân góp tiền chuộc ra, nên đổi tên là Lạc để tránh bị nhận diện.\n\nNgày 21/12/1839, ngài bị xử trảm tại Ô Cầu Giấy, Hà Nội. Ngài cùng 116 vị tử đạo khác, gồm giám mục, linh mục, thầy giảng và giáo dân, người Việt lẫn các thừa sai, được Thánh Giáo hoàng Gioan Phaolô II tôn phong hiển thánh ngày 19/6/1988.", "imgReal": "", "imgChibi": "", "robe": "#9e3b32", "att": "palm", "mitre": false, "veil": false, "hide": false}]};
+let seeded=false;
+const norm=d=>{d.shop??={};d.cats??=[];d.items??=[];if(!Array.isArray(d.saints))d.saints=structuredClone(DEF.saints);if(!d.mau2026){const ids=new Set(d.items.map(p=>p.id));for(const p of DEF.items)if(!ids.has(p.id))d.items.push(structuredClone(p));for(const c of DEF.cats)if(!d.cats.includes(c))d.cats.push(c);d.mau2026=true;seeded=true}for(const p of d.items)p.reviews??=[];return d};
+
+function render(){
+  if(D.shop.title)$('#hTitle').textContent=D.shop.title;if(D.shop.lead)$('#hLead').textContent=D.shop.lead;
+  const cats=['Tất cả',...D.cats.filter(c=>D.items.some(p=>p.cat===c&&(edit||!p.hide)))];
+  if(!cats.includes(cat))cat='Tất cả';
+  $('#chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const k=q.trim().toLowerCase();
+  const list=D.items.filter(p=>(edit||!p.hide)&&(cat==='Tất cả'||p.cat===cat)&&(!k||(p.name+' '+p.desc+' '+p.cat).toLowerCase().includes(k)));
+  $('#grid').innerHTML=!loaded?'<div class="empty">Đang tải sản phẩm…</div>':list.length?list.map(p=>`<article class="card" data-id="${esc(p.id)}" tabindex="0">
+    ${p.hide?'<span class="tag hidden-tag">Đang ẩn</span>':p.hot?'<span class="tag">Nổi bật</span>':p.fresh?'<span class="tag new">Mới</span>':''}
+    <div class="ph">${ph(p)}</div>
+    <div class="bd"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><span class="price">${priceTxt(p)}</span>${p.reviews.length?`<span class="rate"><span class="stars" aria-hidden="true">${stars(avg(p))}</span>${fmt1(avg(p))} · ${p.reviews.length} đánh giá</span>`:''}</div>
+    ${edit?`<div class="cardctl"><button data-a="up" title="Đưa lên trước" aria-label="Đưa lên trước">↑</button><button data-a="down" title="Đưa xuống sau" aria-label="Đưa xuống sau">↓</button><button data-a="edit">Sửa</button></div>`:''}
+  </article>`).join(''):`<div class="empty">${D.items.length?'Không tìm thấy sản phẩm phù hợp.':'Chưa có sản phẩm nào.'}${edit?' Bấm “+ Sản phẩm” để thêm.':''}</div>`;
+  $('#sampleNote').hidden=!D.shop.sample;
+  const sl=D.saints.filter(s=>edit||!s.hide);
+  $('#sgrid').innerHTML=!loaded?'<div class="empty">Đang tải câu chuyện…</div>':sl.length?sl.map(s=>`<article class="scard" data-s="${esc(s.id)}" tabindex="0">${s.hide?'<span class="tag hidden-tag">Đang ẩn</span>':''}
+    <div class="duo"><div>${pic(s,'real')}<small>Tả thực</small></div><div>${pic(s,'chibi')}<small>Chibi</small></div></div>
+    <div class="bd"><span class="feast">Lễ kính ${esc(s.feast)}</span><h3>${esc(s.name)}</h3><p>${esc(s.story)}</p></div>
+    ${edit?'<div class="cardctl" style="top:10px;bottom:auto"><button data-a="sedit">Sửa</button></div>':''}</article>`).join(''):`<div class="empty">Chưa có câu chuyện nào.${edit?' Bấm “+ Câu chuyện” để thêm.':''}</div>`;
+  $('#saintNote').hidden=!loaded||!sl.some(s=>!s.imgReal||!s.imgChibi);
+  const ch=[];
+  if(okUrl(D.shop.shopee))ch.push(`<a href="${esc(D.shop.shopee)}" target="_blank" rel="noopener"><b>Mua trên Shopee</b><span>Mở gian hàng →</span></a>`);
+  if(okUrl(D.shop.facebook))ch.push(`<a href="${esc(D.shop.facebook)}" target="_blank" rel="noopener"><b>Nhắn Facebook</b><span>Trang LUMEN 3D →</span></a>`);
+  if(D.shop.zalo)ch.push(`<a href="https://zalo.me/${esc(D.shop.zalo.replace(/\D/g,''))}" target="_blank" rel="noopener"><b>Zalo</b><span>${esc(D.shop.zalo)}</span></a>`);
+  if(D.shop.phone)ch.push(`<a href="tel:${esc(D.shop.phone.replace(/[^\d+]/g,''))}"><b>Điện thoại</b><span>${esc(D.shop.phone)}</span></a>`);
+  if(D.shop.email)ch.push(`<a href="mailto:${esc(D.shop.email)}"><b>Email</b><span>${esc(D.shop.email)}</span></a>`);
+  $('#chan').innerHTML=ch.length?ch.join(''):`<div><b>Kênh đặt hàng</b><span>Đang cập nhật${edit?' · bấm “Thông tin shop” để thêm':''}</span></div>`;
+  $('#ebar').hidden=!edit;$('#bEdit').hidden=edit||!gh;
+  $('#bSave').hidden=$('#bUndo').hidden=!dirty;
+  $('#estat').textContent=dirty?'Có thay đổi chưa lưu':'Chế độ chỉnh sửa';
+}
+
+const dlg=$('#dlg');
+function show(p){
+  const s=D.shop;
+  const buy=[okUrl(p.link)?`<a class="btn pri" href="${esc(p.link)}" target="_blank" rel="noopener">Mua sản phẩm này</a>`:okUrl(s.shopee)?`<a class="btn pri" href="${esc(s.shopee)}" target="_blank" rel="noopener">Mua trên Shopee</a>`:'',
+    okUrl(s.facebook)?`<a class="btn" href="${esc(s.facebook)}" target="_blank" rel="noopener">Nhắn tư vấn</a>`:'',
+    `<button id="cp">Chép tên sản phẩm</button>`].join('');
+  dlg.innerHTML=`<div class="dv" style="position:relative"><div class="ph">${ph(p)}</div><div class="in">
+    <span class="cat">${esc(p.cat)}</span><h2>${esc(p.name)}</h2><span class="price" style="font-size:20px">${priceTxt(p)}</span>
+    ${p.desc?`<p>${esc(p.desc)}</p>`:''}
+    ${p.uses?`<div class="uses" aria-label="Dùng cho">${p.uses.split(',').filter(u=>u.trim()).map(u=>`<span>${esc(u.trim())}</span>`).join('')}</div>`:''}
+    <dl class="meta">${p.size?`<dt>Kích thước</dt><dd>${esc(p.size)}</dd>`:''}${p.material?`<dt>Chất liệu</dt><dd>${esc(p.material)}</dd>`:''}</dl>
+    <div class="row" style="margin-top:auto">${buy}</div>${s.zalo?`<span class="note" style="margin:0">Zalo: ${esc(s.zalo)}</span>`:''}
+  </div><div style="grid-column:1/-1;padding:0 clamp(20px,3vw,36px) clamp(20px,3vw,36px)">${rvBlock(p)}</div><button class="x" aria-label="Đóng" data-close>×</button></div>`;
+  if(!dlg.open)dlg.showModal();
+  $('#rvopen').onclick=()=>rvForm(p);
+  dlg.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=()=>{p.reviews.splice(+b.dataset.rdel,1);change();show(p)});
+  $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(`${p.name}${p.size?' ('+p.size+')':''} – LUMEN 3D`);e.target.textContent='Đã chép ✓'}catch{e.target.textContent=p.name}};
+}
+
+/* ---------- GitHub ---------- */
+const b64=str=>{const u=new TextEncoder().encode(str);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+async function api(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${path}`+(opt.method?'':`?ref=${gh.branch}&t=${Date.now()}`),{...opt,headers:{Authorization:'Bearer '+gh.token,Accept:'application/vnd.github+json'}});
+  if(!r.ok&&!(r.status===404&&!opt.method))throw new Error(r.status===401?'Mã truy cập (token) sai hoặc đã hết hạn.':r.status===404?'Không tìm thấy kho, kiểm tra tên tài khoản và tên kho.':r.status===403?'Token chưa có quyền ghi (Contents: Read and write).':'GitHub báo lỗi '+r.status);
+  return r.status===404?null:r.json();
+}
+async function put(path,content64,msg){
+  const cur=await api(path);
+  return api(path,{method:'PUT',body:JSON.stringify({message:msg,content:content64,branch:gh.branch,...(cur?.sha?{sha:cur.sha}:{})})});
+}
+function guess(){const h=location.hostname,seg=location.pathname.split('/').filter(Boolean)[0];
+  if(h.endsWith('.github.io'))return{owner:h.replace('.github.io',''),repo:seg&&!seg.includes('.')?seg:h};return{owner:'',repo:''}}
+function login(){
+  let st={};try{st=JSON.parse(localStorage.getItem('lumen-gh')||'{}')}catch{}
+  const g={...guess(),branch:'main',...st};
+  dlg.innerHTML=`<form class="ed" style="position:relative"><h2>Đăng nhập quản lý</h2>
+    <p class="note" style="margin:0">Dán mã truy cập GitHub (token) để sửa sản phẩm. Mã chỉ lưu trên trình duyệt của máy này.</p>
+    <div class="two"><label>Tài khoản GitHub<input name="owner" required value="${esc(g.owner)}"></label><label>Tên kho (repository)<input name="repo" required value="${esc(g.repo)}"></label></div>
+    <label>Mã truy cập (token)<input name="token" type="password" required value="${esc(g.token||'')}" autocomplete="off"></label>
+    <label>Nhánh<input name="branch" value="${esc(g.branch)}"></label>
+    <span class="note" id="lmsg" style="margin:0"></span>
+    <div class="row"><button class="pri" type="submit">Vào chỉnh sửa</button><button type="button" data-close>Huỷ</button>${g.token?'<button type="button" id="lout">Đăng xuất</button>':''}</div>
+    <button class="x" type="button" aria-label="Đóng" data-close>×</button></form>`;
+  dlg.showModal();
+  const f=dlg.querySelector('form');
+  const lo=$('#lout');if(lo)lo.onclick=()=>{try{localStorage.removeItem('lumen-gh')}catch{};gh=null;edit=false;dlg.close();render()};
+  f.onsubmit=async e=>{e.preventDefault();const fd=new FormData(f);
+    gh={owner:fd.get('owner').trim(),repo:fd.get('repo').trim(),token:fd.get('token').trim(),branch:fd.get('branch').trim()||'main'};
+    $('#lmsg').textContent='Đang kiểm tra…';
+    try{const cur=await api(DATA);if(cur?.content){const t=new TextDecoder().decode(Uint8Array.from(atob(cur.content.replace(/\n/g,'')),c=>c.charCodeAt(0)));if(!dirty){saved=norm(JSON.parse(t));D=structuredClone(saved);dirty=seeded}}
+      try{localStorage.setItem('lumen-gh',JSON.stringify(gh))}catch{}
+      edit=true;dlg.close();render();toast('Đã vào chế độ chỉnh sửa')}
+    catch(err){gh=null;$('#lmsg').textContent=err.message}};
+}
+
+function rvBlock(p){
+  const n=p.reviews.length,a=avg(p);
+  return `<section class="rv" aria-label="Đánh giá của khách hàng">
+    <div class="rvsum"><h3>Đánh giá của khách hàng</h3>${n?`<b>${fmt1(a)}</b><span class="stars" aria-label="${fmt1(a)} trên 5 sao">${stars(a)}</span><span class="note" style="margin:0">${n} đánh giá</span>`:''}</div>
+    ${n?p.reviews.map((r,i)=>`<div class="rvi"><div class="who"><span><b style="color:var(--ink)">${esc(r.n||'Khách hàng')}</b> · <span class="stars" aria-label="${+r.s||0} sao">${stars(+r.s||0)}</span></span><span>${esc([r.src,r.d].filter(Boolean).join(' · '))}${edit?` <button data-rdel="${i}" style="min-height:32px;padding:2px 10px;font-size:13px">Xoá</button>`:''}</span></div>${r.t?`<p>${esc(r.t)}</p>`:''}</div>`).join(''):`<p class="note" style="margin:0">Chưa có đánh giá nào cho sản phẩm này.${edit?' Bấm “+ Thêm đánh giá” để chép đánh giá thật của khách từ Shopee hoặc tin nhắn.':' Bạn đã mua? Hãy là người đầu tiên chia sẻ cảm nhận.'}</p>`}
+    <div id="rvwrap"><button id="rvopen">${edit?'+ Thêm đánh giá':'Viết đánh giá'}</button></div>
+  </section>`;
+}
+
+function rvForm(p){
+  let s=5;const w=$('#rvwrap');
+  w.innerHTML=`<form class="rvf" id="rvf"><label>Tên của bạn<input id="rvn" maxlength="40" placeholder="VD: Chị Mai, giáo xứ Tân Định"></label>
+    <div><span style="font-size:14px;font-weight:500">Số sao</span><div class="starpick" role="group" aria-label="Chọn số sao">${[1,2,3,4,5].map(k=>`<button type="button" data-k="${k}" aria-label="${k} sao" aria-pressed="true">★</button>`).join('')}</div></div>
+    <label>Cảm nhận<textarea id="rvt" rows="3" maxlength="600" required></textarea></label>
+    ${edit?'<div class="two"><label>Nguồn<input id="rvs" placeholder="Shopee, Zalo, Facebook…"></label><label>Ngày<input id="rvd" type="date"></label></div>':''}
+    <div class="row"><button class="pri" type="submit">${edit?'Thêm vào trang':'Chép đánh giá'}</button><button type="button" id="rvx">Huỷ</button></div>
+    ${edit?'':'<span class="note" style="margin:0">Bấm “Chép đánh giá” rồi dán gửi LUMEN 3D qua Zalo hoặc Facebook. Shop sẽ đăng lên trang sau khi xác nhận đơn hàng.</span>'}</form>`;
+  w.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{s=+b.dataset.k;w.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.k<=s)))});
+  if(edit){const t=new Date();$('#rvd').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+  $('#rvx').onclick=()=>show(p);
+  $('#rvn').focus();
+  $('#rvf').onsubmit=async e=>{e.preventDefault();const n=$('#rvn').value.trim(),t=$('#rvt').value.trim();if(!t)return;
+    if(edit){const d=$('#rvd').value;p.reviews.unshift({n,s,t,src:$('#rvs').value.trim(),d:d?d.split('-').reverse().join('/'):''});change();show(p);return}
+    const sb=e.submitter||e.target.querySelector('[type=submit]');
+    try{await navigator.clipboard.writeText(`Đánh giá ${p.name}: ${s}/5 sao\n${t}\n${n||'Khách hàng'}`);sb.textContent='Đã chép ✓'}catch{sb.textContent='Chưa chép được, hãy tự chép nội dung'}};
+}
+
+function showS(s){
+  dlg.innerHTML=`<div class="sv"><span class="feast">Lễ kính ${esc(s.feast)}</span><h2>${esc(s.name)}</h2>${s.patron?`<p style="margin:0;color:var(--mute)">${esc(s.patron)}</p>`:''}
+    <p class="story-t">${esc(s.story)}</p>
+    ${s.signs?`<dl class="meta"><dt>Nhận ra ngài qua</dt><dd>${esc(s.signs)}</dd></dl>`:''}
+    <div class="pair">${['real','chibi'].map(m=>`<figure><div class="ph">${pic(s,m)}</div><figcaption><b>${m==='real'?'Bản tả thực':'Bản Chibi'}</b><span class="note" style="margin:0">${m==='real'?'Tỉ lệ như người thật, nét trang nghiêm, hợp bàn thờ gia đình và nhà thờ.':'Đầu to, dáng tròn đáng yêu, hợp bàn học và quà cho thiếu nhi.'}</span><button data-cps="${m}">Chép tên mẫu</button></figcaption></figure>`).join('')}</div>
+    <div class="row"><a class="btn pri" href="#dat-hang" data-close>Cách đặt hàng</a></div>
+    <button class="x" aria-label="Đóng" data-close>×</button></div>`;
+  if(!dlg.open)dlg.showModal();
+  dlg.querySelectorAll('[data-cps]').forEach(b=>b.onclick=async()=>{const t=`Mô hình ${s.name}, bản ${b.dataset.cps==='real'?'tả thực':'Chibi'} – LUMEN 3D`;try{await navigator.clipboard.writeText(t);b.textContent='Đã chép ✓'}catch{b.textContent=t}});
+}
+
+async function upImg(file,name){const blob=await shrink(file),url=await toData(blob),path=`anh/${name}-${Date.now().toString(36)}.jpg`;
+  await put(path,url.split(',')[1],'Thêm ảnh '+name);local[path]=url;return path}
+
+function sform(s){
+  const isNew=!s;s=s?structuredClone(s):{id:'s'+Date.now().toString(36),name:'',feast:'',patron:'',signs:'',story:'',imgReal:'',imgChibi:'',robe:'#c9a97a',att:'',mitre:false,veil:false,hide:false};
+  dlg.innerHTML=`<form class="ed" style="position:relative"><h2>${isNew?'Thêm câu chuyện':'Sửa câu chuyện'}</h2>
+    <div class="two">${['real','chibi'].map(m=>`<div class="imgprev"><div class="ph" id="sp-${m}">${pic(s,m)}</div><div style="display:grid;gap:6px"><b style="font-size:14px">${m==='real'?'Ảnh bản tả thực':'Ảnh bản Chibi'}</b><label class="btn">Chọn ảnh<input type="file" accept="image/*" data-m="${m}" hidden></label>${(m==='real'?s.imgReal:s.imgChibi)?`<button type="button" data-rm="${m}">Bỏ ảnh</button>`:''}</div></div>`).join('')}</div>
+    <span class="note" id="imsg" style="margin:0">Ảnh dọc 4:5, nền sáng. Để trống thì trang dùng hình minh hoạ.</span>
+    <label>Tên vị Thánh<input name="name" required value="${esc(s.name)}"></label>
+    <div class="two"><label>Ngày lễ kính<input name="feast" value="${esc(s.feast)}" placeholder="VD: 19/3"></label><label>Bổn mạng<input name="patron" value="${esc(s.patron)}"></label></div>
+    <label>Nhận ra ngài qua<input name="signs" value="${esc(s.signs)}"></label>
+    <label>Câu chuyện<textarea name="story" rows="8">${esc(s.story)}</textarea></label>
+    <label class="chk"><input type="checkbox" name="hide" ${s.hide?'checked':''}>Ẩn khỏi trang</label>
+    <div class="row" style="justify-content:space-between"><div class="row"><button class="pri" type="submit">${isNew?'Thêm':'Xong'}</button><button type="button" data-close>Huỷ</button></div>${isNew?'':'<button type="button" id="sdel" style="border-color:#a33;color:#a33">Xoá câu chuyện</button>'}</div>
+    <button class="x" type="button" aria-label="Đóng" data-close>×</button></form>`;
+  dlg.showModal();
+  const f=dlg.querySelector('form'),key=m=>m==='real'?'imgReal':'imgChibi';
+  f.querySelectorAll('input[type=file]').forEach(i=>i.onchange=async e=>{const m=i.dataset.m,file=e.target.files[0];if(!file)return;$('#imsg').textContent='Đang xử lý ảnh…';
+    $('#imsg').textContent='Đang tải ảnh lên GitHub…';try{s[key(m)]=await upImg(file,s.id+'-'+m);$('#sp-'+m).innerHTML=pic(s,m);$('#imsg').textContent='Đã chọn ảnh ✓'}catch(err){$('#imsg').textContent='Chưa tải được ảnh: '+(err?.message||'thử ảnh JPG hoặc PNG khác.')}});
+  f.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const m=b.dataset.rm;s[key(m)]='';$('#sp-'+m).innerHTML=pic(s,m);b.remove()});
+  const del=$('#sdel');if(del)del.onclick=()=>{if(del.dataset.sure){D.saints=D.saints.filter(x=>x.id!==s.id);change();dlg.close()}else{del.dataset.sure=1;del.textContent='Bấm lần nữa để xoá'}};
+  f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);
+    for(const k of['name','feast','patron','signs','story'])s[k]=(fd.get(k)||'').trim();
+    s.hide=!!fd.get('hide');
+    const i=D.saints.findIndex(x=>x.id===s.id);if(i<0)D.saints.push(s);else D.saints[i]=s;change();dlg.close()};
+}
+
+function form(p){
+  const isNew=!p;p=p?structuredClone(p):{id:'sp'+Date.now().toString(36),name:'',cat:D.cats[0]||'',price:'',size:'',material:'',desc:'',uses:'',img:'',link:'',hide:false,hot:false,fresh:false,reviews:[]};
+  dlg.innerHTML=`<form class="ed" style="position:relative"><h2>${isNew?'Thêm sản phẩm':'Sửa sản phẩm'}</h2>
+    <div class="imgprev"><div class="ph" id="iprev">${ph(p)}</div><div class="row"><label class="btn" style="display:inline-flex">Chọn ảnh<input type="file" id="ifile" accept="image/*" hidden></label>${p.img?'<button type="button" id="irm">Bỏ ảnh</button>':''}</div></div>
+    <span class="note" id="imsg" style="margin:0">Ảnh dọc tỉ lệ 4:5, nền sáng sẽ đẹp nhất.</span>
+    <label>Tên sản phẩm<input name="name" required value="${esc(p.name)}"></label>
+    <div class="two"><label>Danh mục<input name="cat" list="catl" required value="${esc(p.cat)}"><datalist id="catl">${D.cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+    <label>Giá (để trống = Liên hệ)<input name="price" value="${esc(p.price)}" placeholder="VD: 350.000đ"></label></div>
+    <div class="two"><label>Kích thước<input name="size" value="${esc(p.size)}"></label><label>Chất liệu<input name="material" value="${esc(p.material)}"></label></div>
+    <label>Mô tả<textarea name="desc" rows="4">${esc(p.desc)}</textarea></label>
+    <label>Dùng cho (cách nhau bằng dấu phẩy)<input name="uses" value="${esc(p.uses||'')}" placeholder="Quà tặng, Trang trí cá nhân, Giáo xứ"></label>
+    <label>Link mua riêng (Shopee, tuỳ chọn)<input name="link" type="url" value="${esc(p.link||'')}" placeholder="https://shopee.vn/..."></label>
+    <div class="row"><label class="chk"><input type="checkbox" name="hot" ${p.hot?'checked':''}>Nổi bật</label><label class="chk"><input type="checkbox" name="fresh" ${p.fresh?'checked':''}>Mới</label><label class="chk"><input type="checkbox" name="hide" ${p.hide?'checked':''}>Ẩn khỏi trang</label></div>
+    <div class="row" style="justify-content:space-between"><div class="row"><button class="pri" type="submit" id="fok">${isNew?'Thêm':'Xong'}</button><button type="button" data-close>Huỷ</button></div>${isNew?'':'<button type="button" id="del" style="border-color:#a33;color:#a33">Xoá sản phẩm</button>'}</div>
+    <button class="x" type="button" aria-label="Đóng" data-close>×</button></form>`;
+  dlg.showModal();
+  const f=dlg.querySelector('form');
+  $('#ifile').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('#imsg').textContent='Đang tải ảnh lên GitHub…';$('#fok').disabled=true;
+    try{const blob=await shrink(file),url=await toData(blob),path=`anh/${p.id}-${Date.now().toString(36)}.jpg`;
+      await put(path,url.split(',')[1],'Thêm ảnh '+(p.name||p.id));local[path]=url;p.img=path;
+      $('#iprev').innerHTML=ph(p);$('#imsg').textContent='Đã tải ảnh ✓'}
+    catch(err){$('#imsg').textContent='Chưa tải được ảnh: '+(err.message||'thử ảnh JPG hoặc PNG khác.')}
+    $('#fok').disabled=false};
+  const rm=$('#irm');if(rm)rm.onclick=()=>{p.img='';$('#iprev').innerHTML=ph(p);rm.remove()};
+  const del=$('#del');if(del)del.onclick=()=>{if(del.dataset.sure){D.items=D.items.filter(x=>x.id!==p.id);change();dlg.close()}else{del.dataset.sure=1;del.textContent='Bấm lần nữa để xoá'}};
+  f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);
+    for(const k of['name','cat','price','size','material','desc','link','uses'])p[k]=(fd.get(k)||'').trim();
+    if(p.link&&!okUrl(p.link))p.link='';
+    p.hot=!!fd.get('hot');p.fresh=!!fd.get('fresh');p.hide=!!fd.get('hide');
+    if(p.cat&&!D.cats.includes(p.cat))D.cats.push(p.cat);
+    const i=D.items.findIndex(x=>x.id===p.id);if(i<0)D.items.unshift(p);else D.items[i]=p;
+    D.cats=D.cats.filter(c=>D.items.some(x=>x.cat===c));change();dlg.close()};
+}
+
+function info(){
+  const s=D.shop;
+  dlg.innerHTML=`<form class="ed" style="position:relative"><h2>Thông tin shop</h2>
+    <label>Tiêu đề đầu trang<input name="title" value="${esc(s.title)}"></label>
+    <label>Câu giới thiệu<textarea name="lead" rows="3">${esc(s.lead)}</textarea></label>
+    <label>Link gian hàng Shopee<input name="shopee" type="url" value="${esc(s.shopee)}" placeholder="https://shopee.vn/..."></label>
+    <label>Link Trang Facebook / Messenger<input name="facebook" type="url" value="${esc(s.facebook)}" placeholder="https://m.me/..."></label>
+    <div class="two"><label>Số Zalo<input name="zalo" value="${esc(s.zalo)}"></label><label>Điện thoại<input name="phone" value="${esc(s.phone)}"></label></div>
+    <label>Email<input name="email" value="${esc(s.email)}"></label>
+    <label class="chk"><input type="checkbox" name="sample" ${s.sample?'checked':''}>Hiện dòng “sản phẩm mẫu” dưới lưới</label>
+    <div class="row"><button class="pri" type="submit">Xong</button><button type="button" data-close>Huỷ</button></div>
+    <button class="x" type="button" aria-label="Đóng" data-close>×</button></form>`;
+  dlg.showModal();
+  const f=dlg.querySelector('form');
+  f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);
+    for(const k of['title','lead','shopee','facebook','zalo','phone','email'])s[k]=(fd.get(k)||'').trim();
+    for(const k of['shopee','facebook'])if(s[k]&&!okUrl(s[k]))s[k]='';
+    s.sample=!!fd.get('sample');change();dlg.close()};
+}
+
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const m=1000,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.84)};im.onerror=no;im.src=u})}
+const toData=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),4000)}
+function change(){dirty=seeded||JSON.stringify(D)!==JSON.stringify(saved);render()}
+
+async function save(){
+  const b=$('#bSave');b.disabled=true;b.textContent='Đang lưu…';
+  try{await put(DATA,b64(JSON.stringify(D,null,2)+'\n'),'Cập nhật sản phẩm');saved=structuredClone(D);seeded=false;dirty=false;toast('Đã lưu. Khoảng 1–2 phút nữa khách sẽ thấy bản mới.')}
+  catch(e){toast('Chưa lưu được: '+e.message)}
+  b.disabled=false;b.textContent='Lưu lên web';render();
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('[data-close]')){dlg.close();return}
+  if(t.closest('#admin')){e.preventDefault();login();return}
+  const chip=t.closest('.chip');if(chip){cat=chip.dataset.c;render();return}
+  const sc=t.closest('.scard');if(sc){const s=D.saints.find(x=>x.id===sc.dataset.s);if(!s)return;if(t.closest('[data-a]'))sform(s);else showS(s);return}
+  const card=t.closest('.card');if(card){const i=D.items.findIndex(x=>x.id===card.dataset.id),p=D.items[i],a=t.closest('[data-a]')?.dataset.a;
+    if(a==='edit')form(p);else if(a==='up'||a==='down'){const j=a==='up'?i-1:i+1;if(j>=0&&j<D.items.length){[D.items[i],D.items[j]]=[D.items[j],D.items[i]];change()}}else show(p)}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const c=e.target.classList;if(c?.contains('card'))show(D.items.find(x=>x.id===e.target.dataset.id));else if(c?.contains('scard')){const s=D.saints.find(x=>x.id===e.target.dataset.s);if(s)showS(s)}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#q').oninput=e=>{q=e.target.value;render()};
+$('#bEdit').onclick=()=>{edit=true;render()};
+$('#bExit').onclick=()=>{edit=false;render();if(dirty)toast('Còn thay đổi chưa lưu, bấm “Chỉnh sửa” rồi “Lưu lên web”.')};
+$('#bAdd').onclick=()=>form(null);$('#bAddS').onclick=()=>sform(null);$('#bInfo').onclick=info;
+$('#bUndo').onclick=()=>{D=structuredClone(saved);dirty=seeded;render()};
+$('#bSave').onclick=save;
+window.addEventListener('beforeunload',e=>{if(edit&&dirty){e.preventDefault();e.returnValue=''}});
+try{const st=JSON.parse(localStorage.getItem('lumen-gh')||'null');if(st?.token)gh=st}catch{}
+render();
+fetch(DATA+'?t='+Date.now()).then(r=>r.json()).then(d=>{saved=norm(d);D=structuredClone(saved);dirty=seeded;loaded=true;render()})
+  .catch(()=>{loaded=true;$('#grid').innerHTML='<div class="empty">Chưa tải được sản phẩm, vui lòng tải lại trang.</div>'});
+if(location.hash==='#quan-ly')login();
+}
+</script>
+
+</body>
+</html>

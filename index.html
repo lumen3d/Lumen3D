@@ -147,7 +147,7 @@ form.ed label{display:grid;gap:6px;font-size:14px;font-weight:500}
     <p class="lead" id="hLead">Tượng thánh, hang đá và quà Bí tích được thiết kế tại Việt Nam, in 3D tỉ mỉ từng lớp và hoàn thiện bằng tay.</p>
     <div class="acts"><a class="btn pri" href="#san-pham">Xem sản phẩm</a><a class="btn" href="#dat-hang">Cách đặt hàng</a></div>
   </div>
-  <div class="niche" aria-hidden="true">
+  <div class="niche" role="img" aria-label="Đèn Ánh Sáng Giáng Sinh in 3D của LUMEN 3D, khắc cảnh Chúa Giáng Sinh">
     <svg viewBox="0 0 400 400">
       <defs>
         <radialGradient id="halo" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="#fff4cf"/><stop offset=".6" stop-color="#f3e3b5"/><stop offset="1" stop-color="#e9d8b0"/></radialGradient>
@@ -159,23 +159,8 @@ form.ed label{display:grid;gap:6px;font-size:14px;font-weight:500}
       <path d="M60 392V166a140 140 0 0 1 280 0v226z" fill="url(#stone)"/>
       <path d="M80 380V170a120 120 0 0 1 240 0v210z" fill="url(#halo)"/>
       <g clip-path="url(#arch)">
-        <g class="rays" style="animation:glow 6s ease-in-out infinite" fill="#d4af37" opacity=".8">
-          <g id="ray"><path d="M197 150l3-120 3 120z"/></g>
-          <use href="#ray" transform="rotate(-20 200 160)"/><use href="#ray" transform="rotate(20 200 160)"/>
-          <use href="#ray" transform="rotate(-40 200 160)"/><use href="#ray" transform="rotate(40 200 160)"/>
-          <use href="#ray" transform="rotate(-60 200 160)"/><use href="#ray" transform="rotate(60 200 160)"/>
-          <use href="#ray" transform="rotate(-10 200 160) scale(1 .9)" opacity=".6"/><use href="#ray" transform="rotate(10 200 160) scale(1 .9)" opacity=".6"/>
-          <use href="#ray" transform="rotate(-30 200 160)" opacity=".6"/><use href="#ray" transform="rotate(30 200 160)" opacity=".6"/>
-        </g>
-        <circle cx="200" cy="160" r="44" fill="none" stroke="#d4af37" stroke-width="5"/>
-        <ellipse cx="200" cy="352" rx="90" ry="14" fill="#5b4535" opacity=".18"/>
-        <path d="M152 352l8-36h80l8 36z" fill="#e6d7b8"/><path d="M152 352l8-36h80l8 36z" fill="url(#layers)"/>
-        <path d="M160 318c6-40 10-90 22-120 4-10 8-14 18-14s14 4 18 14c12 30 16 80 22 120z" fill="url(#fig)"/>
-        <path d="M160 318c6-40 10-90 22-120 4-10 8-14 18-14s14 4 18 14c12 30 16 80 22 120z" fill="url(#layers)"/>
-        <path d="M176 210c8 6 16 8 24 8s16-2 24-8c-2 20-10 34-24 40-14-6-22-20-24-40z" fill="#f6ecd7" opacity=".9"/>
-        <path d="M193 228l7-6 7 6-7 8z" fill="#e8d9bb"/>
-        <circle cx="200" cy="168" r="18" fill="url(#fig)"/>
-        <path d="M178 172c0-20 10-30 22-30s22 10 22 30c-4-12-12-18-22-18s-18 6-22 18z" fill="#eadfc8"/>
+        <image id="heroImg" href="anh/hero-den-giang-sinh.jpg" x="80" y="50" width="240" height="330" preserveAspectRatio="xMidYMid slice"/>
+        <path d="M80 380V170a120 120 0 0 1 240 0v210z" fill="none" stroke="#fff4cf" stroke-width="10" opacity=".35"/>
       </g>
       <path d="M80 380V170a120 120 0 0 1 240 0v210" fill="none" stroke="#c9a12e" stroke-width="2"/>
       <rect x="50" y="380" width="300" height="14" rx="3" fill="#5b4535"/>
@@ -299,6 +284,7 @@ function render(){
   if(D.shop.phone)ch.push(`<a href="tel:${esc(D.shop.phone.replace(/[^\d+]/g,''))}"><b>Điện thoại</b><span>${esc(D.shop.phone)}</span></a>`);
   if(D.shop.email)ch.push(`<a href="mailto:${esc(D.shop.email)}"><b>Email</b><span>${esc(D.shop.email)}</span></a>`);
   $('#chan').innerHTML=ch.length?ch.join(''):`<div><b>Kênh đặt hàng</b><span>Đang cập nhật${edit?' · bấm “Thông tin shop” để thêm':''}</span></div>`;
+  {const hi=$('#heroImg'),v=imgSrc(D.shop.hero)||'anh/hero-den-giang-sinh.jpg';if(hi&&hi.getAttribute('href')!==v)hi.setAttribute('href',v)}
   $('#ebar').hidden=!edit;$('#bEdit').hidden=edit||!gh;
   $('#bSave').hidden=$('#bUndo').hidden=!dirty;
   $('#estat').textContent=dirty?'Có thay đổi chưa lưu':'Chế độ chỉnh sửa';
@@ -466,6 +452,7 @@ function info(){
   dlg.innerHTML=`<form class="ed" style="position:relative"><h2>Thông tin shop</h2>
     <label>Tiêu đề đầu trang<input name="title" value="${esc(s.title)}"></label>
     <label>Câu giới thiệu<textarea name="lead" rows="3">${esc(s.lead)}</textarea></label>
+    <label>Ảnh đầu trang (ảnh dọc, sản phẩm ở giữa)<input type="file" id="hfile" accept="image/*"></label><span class="note" id="hmsg" style="margin:0">${s.hero?'Đang dùng ảnh Khang tải lên.':'Đang dùng ảnh Đèn Ánh Sáng Giáng Sinh.'}</span>
     <label>Link gian hàng Shopee<input name="shopee" type="url" value="${esc(s.shopee)}" placeholder="https://shopee.vn/..."></label>
     <label>Link Trang Facebook / Messenger<input name="facebook" type="url" value="${esc(s.facebook)}" placeholder="https://m.me/..."></label>
     <div class="two"><label>Số Zalo<input name="zalo" value="${esc(s.zalo)}"></label><label>Điện thoại<input name="phone" value="${esc(s.phone)}"></label></div>
@@ -475,6 +462,7 @@ function info(){
     <button class="x" type="button" aria-label="Đóng" data-close>×</button></form>`;
   dlg.showModal();
   const f=dlg.querySelector('form');
+  $('#hfile').onchange=async e=>{const file=e.target.files[0];if(!file)return;$('#hmsg').textContent='Đang tải ảnh lên GitHub…';try{s.hero=await upImg(file,'hero');$('#hmsg').textContent='Đã chọn ảnh ✓ Bấm Xong rồi Lưu lên web.'}catch(err){$('#hmsg').textContent='Chưa tải được ảnh: '+(err?.message||'')}};
   f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);
     for(const k of['title','lead','shopee','facebook','zalo','phone','email'])s[k]=(fd.get(k)||'').trim();
     for(const k of['shopee','facebook'])if(s[k]&&!okUrl(s[k]))s[k]='';
